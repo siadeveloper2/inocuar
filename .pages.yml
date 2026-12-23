@@ -1,0 +1,90 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: services
+    label: Servicios
+    type: file
+    path: src/data/services.json
+    fields:
+      - name: services
+        label: Líneas de servicio
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Ruta (no cambiar después de publicar)
+            type: string
+            required: true
+          - name: name
+            label: Nombre completo
+            type: string
+            required: true
+          - name: shortName
+            label: Nombre corto
+            type: string
+            required: true
+          - name: description
+            label: Frase de presentación
+            type: text
+            required: true
+          - name: detail
+            label: Descripción del servicio
+            type: text
+            required: true
+          - name: image
+            label: Imagen del catálogo
+            type: image
+            required: true
+          - name: heroImage
+            label: Imagen de la ficha
+            type: image
+            required: true
+          - name: imagePosition
+            label: Encuadre (por ejemplo 50% 50%)
+            type: string
+          - name: sectors
+            label: Sectores
+            type: select
+            options:
+              multiple: true
+              values:
+                - carnicos
+                - bebidas
+                - restaurantes
+                - hoteleria
+                - transporte
+                - salud
+          - name: includes
+            label: Actividades incluidas
+            type: string
+            list: true
+          - name: question
+            label: Pregunta frecuente
+            type: string
+          - name: answer
+            label: Respuesta
+            type: text
+
+  - name: clients
+    label: Clientes autorizados
+    type: file
+    path: src/data/clients.json
+    fields:
+      - name: clients
+        label: Clientes
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+          - name: authorized
+            label: Autorización confirmada para publicar
+            type: boolean

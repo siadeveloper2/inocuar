@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CTA from '../../components/CTA.astro';
+import { services, sectors } from '../../data/site';
+---
+
+<Layout title="Servicios de limpieza y desinfección industrial">
+  <PageIntro
+    lines={['Cada espacio exige', 'una forma de limpiar.']}
+    description="Ocho especialidades para superficies, equipos e instalaciones. Seleccione su sector para encontrar los servicios relacionados."
+    class="catalog-opening"
+  />
+  <section class="editorial-section service-catalog" aria-label="Catálogo de servicios">
+    <div class="filter-bar" role="group" aria-label="Filtrar servicios por sector">
+      <button data-filter="all" aria-pressed="true">
+        Todos los servicios
+      </button>
+      {sectors.map((sector) => (
+        <button data-filter={sector.slug} aria-pressed="false">
+          {sector.name}
+        </button>
+      ))}
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite">
+      8 servicios disponibles
+    </p>
+    <div class="catalog-grid">
+      {services.map((service, index) => (
+        <ServiceCard service={service} index={index} />
+      ))}
+    </div>
+    <p class="image-disclaimer">El alcance de cada servicio se define mediante diagnóstico.</p>
+  </section>
+  <CTA />
+</Layout>

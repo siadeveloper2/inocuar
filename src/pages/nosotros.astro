@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Coverage from '../components/Coverage.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Layout title="Nosotros · Limpieza con criterio">
+  <PageIntro
+    lines={['Limpieza con criterio.', 'Desde el primer recorrido.']}
+    description="Somos INOCUAR, la marca de H&Y MUNDO SERVICIOS S.A.S. para limpieza y desinfección especializada. Escuchamos a su equipo antes de definir cómo intervenir."
+    image="/images/team.webp"
+    imageAlt="Imagen ilustrativa de dos técnicos preparando una intervención industrial"
+    shape="arch"
+  />
+
+  <section id="equipo" class="editorial-section about-editorial">
+    <div class="section-lead">
+      <h2 data-reveal="lines">
+        Detrás de un espacio,
+        <br />
+        hay personas
+        <br />y procesos.
+      </h2>
+    </div>
+    <div class="about-narrative">
+      <p>
+        Una cocina, una planta o un vehículo tienen tiempos y condiciones diferentes. Nuestro
+        trabajo empieza por entenderlos.
+      </p>
+      <p>
+        Coordinamos el alcance con su equipo, prestamos atención a los puntos críticos y
+        documentamos el servicio para facilitar su seguimiento.
+      </p>
+      <div class="editorial-faq">
+        <details>
+          <summary>
+            Nuestra misión<span aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Cuidar los espacios de cada empresa mediante servicios de limpieza y desinfección
+            planificados, con atención al detalle y comunicación clara.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Nuestra visión<span aria-hidden="true">+</span>
+          </summary>
+          <p>
+            Construir relaciones de confianza duraderas y ser un aliado en el cuidado de las
+            operaciones que atendemos.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="principios"
+    class="values-editorial editorial-section"
+    aria-label="Principios de trabajo"
+  >
+    {[
+      ['Cuidado', 'Atendemos los espacios, las personas y las condiciones de cada operación.'],
+      ['Claridad', 'Acordamos qué se hará, en qué áreas y bajo qué condiciones.'],
+      ['Rigor', 'Planeamos las actividades y dejamos registro del trabajo realizado.'],
+      ['Colaboración', 'Coordinamos la intervención con quienes conocen su instalación.'],
+    ].map(([title, text]) => (
+      <article data-reveal="row">
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </article>
+    ))}
+  </section>
+  <Coverage />
+  <CTA />
+</Layout>

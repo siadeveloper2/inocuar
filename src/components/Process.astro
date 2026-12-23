@@ -1,0 +1,20 @@
+---
+import { processSteps } from '../data/site';
+---
+
+<section class="section process" aria-labelledby="process-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="process-title">Así se prepara su servicio.</h2>
+    </div>
+  </div>
+  <ol class="process-grid">
+    {processSteps.map((step, index) => (
+      <li>
+        <span class="step-number">0{index + 1}</span>
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<Layout title="Página no encontrada">
+  <PageIntro
+    lines={['Este espacio', 'no está disponible.']}
+    description="Puede volver al inicio o explorar nuestros servicios."
+  >
+    <Fragment slot="actions">
+      <a class="button" href="/">
+        Volver al inicio <Icon size={20} />
+      </a>
+    </Fragment>
+  </PageIntro>
+</Layout>

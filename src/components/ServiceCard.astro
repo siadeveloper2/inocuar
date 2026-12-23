@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/site';
+import { imageSrcSet } from '../data/images';
+interface Props {
+  service: (typeof services)[number];
+  index?: number;
+  compact?: boolean;
+}
+const { service, compact = false } = Astro.props;
+---
+
+<a
+  class="service-card"
+  href={`/servicios/${service.slug}/`}
+  data-sectors={service.sectors.join(' ')}
+>
+  <div class="service-image">
+    <img
+      src={service.image}
+      srcset={imageSrcSet(service.image)}
+      sizes="(max-width: 580px) 90vw, 31vw"
+      alt={service.name}
+      loading="lazy"
+      width="700"
+      height="600"
+    />
+    <span class="service-link">
+      <Icon name="diagonal" />
+    </span>
+  </div>
+  <div class="service-caption">
+    <h3>{service.name}</h3>
+    {!compact && <p>{service.description}</p>}
+  </div>
+</a>

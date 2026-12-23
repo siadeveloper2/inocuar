@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { services, company } from '../data/site';
+---
+
+<Layout title="Cotizar · Solicite un diagnóstico para su empresa">
+  <section class="quote-layout section">
+    <aside class="quote-intro">
+      <div class="opening-title-wrap">
+        <h1 data-reveal="lines">Preparemos su diagnóstico.</h1>
+      </div>
+      <p>
+        Seleccione los servicios y compártanos los datos de su instalación. Podrá revisar la
+        solicitud antes de enviarla.
+      </p>
+      <a class="text-link dark-link" href={`tel:+${company.phone}`}>
+        <Icon name="phone" size={19} /> {company.phoneDisplay}
+      </a>
+      <Photo
+        src="/images/planning.webp"
+        alt="Imagen ilustrativa de planificación sobre el plano de una instalación"
+        shape="soft"
+      />
+    </aside>
+    <div class="quote-panel">
+      <ol class="quote-progress" aria-label="Pasos del cotizador">
+        <li aria-current="step">
+          <span>1</span>Servicio
+        </li>
+        <li>
+          <span>2</span>Instalación
+        </li>
+        <li>
+          <span>3</span>Sus datos
+        </li>
+      </ol>
+      <form id="quote-form" data-phone={company.phone} data-email={company.email}>
+        <fieldset data-step="0">
+          <legend>¿Cómo podemos ayudarle?</legend>
+          <p class="field-help">Puede seleccionar más de un servicio.</p>
+          <div class="service-options">
+            {services.map((service) => (
+              <label>
+                <input
+                  type="checkbox"
+                  name="services"
+                  value={service.name}
+                  data-slug={service.slug}
+                />
+                <span>{service.name}</span>
+                <span class="option-check" aria-hidden="true">
+                  <Icon name="check" size={15} />
+                </span>
+              </label>
+            ))}
+          </div>
+          <label class="unsure-option">
+            <input
+              type="checkbox"
+              name="services"
+              value="Necesito asesoría para definir el servicio"
+            />
+            Necesito asesoría para elegir
+          </label>
+          <p class="form-error" data-service-error role="alert" hidden>
+            Seleccione al menos un servicio o la opción de asesoría.
+          </p>
+          <button class="button next-step" type="button">
+            Continuar <Icon size={20} />
+          </button>
+        </fieldset>
+        <fieldset data-step="1" hidden>
+          <legend>Conozcamos su instalación.</legend>
+          <div class="form-grid">
+            <label>
+              Ciudad
+              <span class="field-control">
+                <Icon name="pin" size={20} />
+                <select name="city" aria-label="Ciudad" required>
+                  <option value="">Seleccione su ciudad</option>
+                  <option>Medellín</option>
+                  <option>Bogotá</option>
+                  <option>Otro municipio</option>
+                </select>
+              </span>
+            </label>
+            <label>
+              Tipo de instalación
+              <span class="field-control">
+                <Icon name="building" size={20} />
+                <select name="facility" aria-label="Tipo de instalación" required>
+                  <option value="">Seleccione una opción</option>
+                  <option>Planta de alimentos</option>
+                  <option>Cocina / restaurante</option>
+                  <option>Hotel</option>
+                  <option>Vehículo / flota</option>
+                  <option>Institución de salud</option>
+                  <option>Otra instalación</option>
+                </select>
+              </span>
+            </label>
+            <label>
+              Frecuencia deseada
+              <span class="field-control">
+                <Icon name="calendar" size={20} />
+                <select name="frequency" aria-label="Frecuencia deseada" required>
+                  <option value="">Seleccione una opción</option>
+                  <option>Servicio por una vez</option>
+                  <option>Mensual</option>
+                  <option>Trimestral</option>
+                  <option>Por definir con el diagnóstico</option>
+                </select>
+              </span>
+            </label>
+            <label>
+              Fecha de auditoría <span>(opcional)</span>
+              <span class="field-control">
+                <Icon name="calendar" size={20} />
+                <input type="date" name="audit" />
+              </span>
+            </label>
+            <label class="full-width">
+              Cuéntenos sobre el espacio <span>(opcional)</span>
+              <span class="field-control">
+                <Icon name="file" size={20} />
+                <textarea
+                  name="description"
+                  rows="3"
+                  maxlength="1200"
+                  placeholder="Área aproximada, equipos, ubicación u horarios disponibles..."
+                ></textarea>
+              </span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="back-step" type="button">
+              Volver
+            </button>
+            <button class="button next-step" type="button">
+              Continuar <Icon size={20} />
+            </button>
+          </div>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <legend>¿Con quién conversamos?</legend>
+          <div class="form-grid">
+            <label class="full-width">
+              Nombre de la empresa
+              <span class="field-control">
+                <Icon name="building" size={20} />
+                <input
+                  name="company"
+                  placeholder="Nombre de su empresa"
+                  required
+                  autocomplete="organization"
+                  maxlength="120"
+                />
+              </span>
+            </label>
+            <label>
+              Su nombre
+              <span class="field-control">
+                <Icon name="person" size={20} />
+                <input
+                  name="name"
+                  placeholder="Nombre y apellido"
+                  required
+                  autocomplete="name"
+                  maxlength="100"
+                />
+              </span>
+            </label>
+            <label>
+              Cargo <span>(opcional)</span>
+              <span class="field-control">
+                <Icon name="person" size={20} />
+                <input
+                  name="role"
+                  placeholder="Su cargo en la empresa"
+                  autocomplete="organization-title"
+                  maxlength="100"
+                />
+              </span>
+            </label>
+            <label>
+              WhatsApp
+              <span class="field-control">
+                <Icon name="whatsapp" size={20} />
+                <input
+                  name="phone"
+                  placeholder="Ej. 300 151 6187"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                  pattern="[+0-9\(\)\s\-]{7,20}"
+                  title="Ingrese entre 7 y 20 caracteres: números, espacios, paréntesis o +."
+                  maxlength="20"
+                />
+              </span>
+            </label>
+            <label>
+              Correo electrónico
+              <span class="field-control">
+                <Icon name="mail" size={20} />
+                <input
+                  name="email"
+                  placeholder="nombre@empresa.com"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  maxlength="150"
+                />
+              </span>
+            </label>
+          </div>
+          <label class="consent-field">
+            <input type="checkbox" name="authorization" required />
+            <span>
+              Autorizo el tratamiento de mis datos para responder esta solicitud, de acuerdo con la{' '}
+              <a href="/legal/" target="_blank" rel="noopener noreferrer">
+                política de privacidad
+              </a>
+              .
+            </span>
+          </label>
+          <p class="field-help">
+            Sus datos se usarán para atender esta solicitud. No se envían a la analítica.
+          </p>
+          <div class="form-actions">
+            <button class="back-step" type="button">
+              Volver
+            </button>
+            <button class="button" type="submit">
+              Revisar solicitud <Icon size={20} />
+            </button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="quote-review" hidden tabindex="-1">
+        <span class="review-icon">
+          <Icon name="check" size={30} />
+        </span>
+        <h2>Su solicitud está lista.</h2>
+        <p>
+          Revise los datos y elija cómo compartirla. El envío se completa en WhatsApp o en su
+          aplicación de correo.
+        </p>
+        <pre class="quote-summary"></pre>
+        <div class="review-actions">
+          <a class="button" id="send-whatsapp" target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp <Icon name="chat" size={20} />
+          </a>
+          <a class="button button-outline" id="send-email">
+            Preparar correo <Icon name="mail" size={20} />
+          </a>
+          <button type="button" class="text-button" id="copy-request">
+            Copiar solicitud
+          </button>
+          <button type="button" class="text-button" id="edit-request">
+            Editar datos
+          </button>
+        </div>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/quote';
+  </script>
+</Layout>

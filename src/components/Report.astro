@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  class="report-composition"
+  data-scroll-scene="delivery"
+  aria-label="Estructura ilustrativa de un reporte"
+>
+  <div class="report-sheet report-sheet-back" aria-hidden="true"></div>
+  <div class="report-sheet report-sheet-front" data-reveal="document">
+    <div class="report-sheet-brand">
+      <strong>INOCUAR</strong>
+      <Icon name="file" size={28} />
+    </div>
+    <h3>
+      Registro de
+      <br />
+      su intervención.
+    </h3>
+    <dl>
+      <div>
+        <dt>Instalación</dt>
+        <dd>Área intervenida</dd>
+      </div>
+      <div>
+        <dt>Servicio</dt>
+        <dd>Alcance acordado</dd>
+      </div>
+      <div>
+        <dt>Actividades</dt>
+        <dd>Registro de ejecución</dd>
+      </div>
+      <div>
+        <dt>Seguimiento</dt>
+        <dd>Observaciones y recomendaciones</dd>
+      </div>
+    </dl>
+    <p>Estructura ilustrativa · No es un reporte de cliente</p>
+  </div>
+</div>

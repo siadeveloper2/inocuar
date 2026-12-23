@@ -1,0 +1,37 @@
+---
+import { imageSrcSet } from '../data/images';
+
+interface Props {
+  src: string;
+  alt: string;
+  shape?: 'orbit' | 'arch' | 'soft';
+  position?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  shape = 'orbit',
+  position = '50% 50%',
+  eager = false,
+  class: className,
+} = Astro.props;
+---
+
+<figure class:list={['editorial-photo', `photo-${shape}`, className]}>
+  <div class="photo-window" data-scroll-scene="photo" data-reveal="photo">
+    <img
+      src={src}
+      srcset={imageSrcSet(src)}
+      sizes="(max-width: 700px) 95vw, 48vw"
+      alt={alt}
+      width="1200"
+      height="800"
+      style={`object-position: ${position}`}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </div>
+</figure>

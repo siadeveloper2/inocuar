@@ -1,0 +1,239 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTA from '../components/CTA.astro';
+import { services, sectors, clients } from '../data/site';
+import { imageSrcSet } from '../data/images';
+
+const sectorImages = [
+  'production',
+  'beverages',
+  'kitchen',
+  'hospitality',
+  'transport',
+  'healthcare',
+];
+---
+
+<Layout title="Limpieza industrial en Medellín y Bogotá" home>
+  <section class="opening-scene" aria-labelledby="opening-title">
+    <div class="opening-copy">
+      <h1 id="opening-title">
+        <span class="title-window">
+          <span>Precisión</span>
+        </span>
+        <span class="title-window">
+          <span>que protege.</span>
+        </span>
+      </h1>
+      <p>
+        Limpieza y desinfección industrial.
+        <br />
+        Medellín y Bogotá.
+      </p>
+      <a class="button" href="/cotizar/">
+        Solicitar diagnóstico <Icon name="diagonal" size={20} />
+      </a>
+    </div>
+    <div class="opening-photo" data-opening-photo>
+      <img
+        src="/images/hero.webp"
+        srcset={`${imageSrcSet('/images/hero.webp')}, /images/hero.webp 1536w`}
+        sizes="(max-width: 700px) 100vw, 65vw"
+        alt="Imagen ilustrativa de un técnico limpiando equipos de una planta de alimentos"
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+    </div>
+    <svg class="opening-sweep" viewBox="0 0 1200 700" fill="none" aria-hidden="true">
+      <path d="M215 570C100 700 1130 655 1150 225C1165-50 630 75 545 150" />
+    </svg>
+    <a class="opening-explore" href="#especialidades">
+      Ver servicios{' '}
+      <span>
+        <Icon size={18} />
+      </span>
+    </a>
+  </section>
+
+  {clients.some((client) => client.authorized) && (
+    <section class="client-strip" aria-label="Clientes que confían en INOCUAR">
+      <div>
+        {clients
+          .filter((client) => client.authorized)
+          .map((client) => (
+            <img src={client.logo} alt={client.name} width="140" height="65" loading="lazy" />
+          ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section specialty-scene" id="especialidades">
+    <div class="specialty-heading">
+      <h2 data-reveal="lines">
+        Cada espacio exige
+        <br />
+        una forma de limpiar.
+      </h2>
+      <a class="text-link" href="/servicios/">
+        Los ocho servicios <Icon size={20} />
+      </a>
+    </div>
+    <div
+      class="services-gallery"
+      id="services-gallery"
+      tabindex="0"
+      aria-label="Ocho líneas de servicio, galería desplazable"
+    >
+      {services.map((service, index) => (
+        <div class="gallery-item" data-reveal="service" style={`--item-index: ${index % 3}`}>
+          <ServiceCard service={service} index={index} compact />
+        </div>
+      ))}
+    </div>
+    <div class="gallery-controls">
+      <div>
+        <button
+          data-gallery-direction="-1"
+          aria-label="Ver servicios anteriores"
+          aria-controls="services-gallery"
+          disabled
+        >
+          <Icon class="icon-back" size={20} />
+        </button>
+        <button
+          data-gallery-direction="1"
+          aria-label="Ver más servicios"
+          aria-controls="services-gallery"
+        >
+          <Icon size={20} />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="critical-scene" data-scroll-scene="critical" aria-labelledby="critical-title">
+    <div class="critical-stage">
+      <div class="critical-photo">
+        <img
+          src="/images/drainage.webp"
+          srcset={imageSrcSet('/images/drainage.webp')}
+          sizes="100vw"
+          width="1536"
+          height="1024"
+          alt="Imagen ilustrativa de la limpieza de un drenaje industrial"
+          loading="lazy"
+        />
+      </div>
+      <div class="critical-copy">
+        <h2 id="critical-title" data-scroll-words>
+          La diferencia está en los puntos críticos.
+        </h2>
+        <p>
+          Grasa acumulada. Uniones. Superficies de contacto. <br />
+          Intervenimos donde su instalación lo necesita.
+        </p>
+        <a class="text-link" href="/nosotros/">
+          Conozca INOCUAR <Icon size={20} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section industry-scene">
+    <h2 data-reveal="lines">
+      Su sector.
+      <br />
+      Sus exigencias.
+    </h2>
+    <div class="industry-content">
+      <div class="industry-portrait" data-reveal="portrait">
+        <img
+          src="/images/production-960.webp"
+          alt="Imagen ilustrativa de una instalación industrial"
+          width="800"
+          height="900"
+          loading="lazy"
+          data-sector-image
+          data-sector-layer
+        />
+        <img
+          src="/images/production-960.webp"
+          alt=""
+          width="800"
+          height="900"
+          loading="lazy"
+          aria-hidden="true"
+          data-sector-layer
+          style="opacity: 0"
+        />
+      </div>
+      <div class="industry-links">
+        {sectors.map((sector, index) => (
+          <a
+            href={`/sectores/#${sector.slug}`}
+            data-sector-photo={`/images/${sectorImages[index]}-960.webp`}
+            data-reveal="row"
+          >
+            <span>{sector.name}</span>
+            <Icon name="diagonal" size={25} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="delivery-scene" data-scroll-scene="delivery">
+    <div class="delivery-copy">
+      <h2 data-reveal="lines">
+        Sepa qué se hizo.
+        <br />Y dónde.
+      </h2>
+      <p>
+        Su servicio incluye un registro de las actividades, fotografías de la intervención y
+        recomendaciones para el seguimiento.
+      </p>
+      <a class="text-link" href="/respaldo/">
+        Qué recibe con el servicio <Icon size={20} />
+      </a>
+    </div>
+    <div class="delivery-stack" data-reveal="document">
+      <div class="delivery-photo">
+        <img
+          src="/images/atp-640.webp"
+          alt="Imagen ilustrativa de verificación de una superficie"
+          width="640"
+          height="426"
+          loading="lazy"
+        />
+      </div>
+      <div class="delivery-document" aria-label="Estructura ilustrativa del reporte de servicio">
+        <div class="delivery-document-top">
+          <span>INOCUAR</span>
+          <Icon name="file" size={26} />
+        </div>
+        <h3>
+          Reporte
+          <br />
+          de intervención
+        </h3>
+        <ul>
+          <li>
+            <Icon name="check" size={18} /> Actividades realizadas
+          </li>
+          <li>
+            <Icon name="check" size={18} /> Registro fotográfico
+          </li>
+          <li>
+            <Icon name="check" size={18} /> Recomendaciones
+          </li>
+        </ul>
+        <p>Estructura ilustrativa</p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Layout>

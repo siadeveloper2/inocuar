@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  showLink?: boolean;
+}
+const { showLink = true } = Astro.props;
+---
+
+<section class="coverage-editorial">
+  <div>
+    <h2 data-reveal="lines">
+      Cerca de su
+      <br />
+      instalación.
+    </h2>
+    <p>
+      Atendemos en Medellín y Bogotá. Compártanos la ubicación de su instalación para confirmar
+      cobertura y disponibilidad.
+    </p>
+    {showLink && (
+      <a class="text-link" href="/contacto/">
+        Consultar cobertura <Icon size={20} />
+      </a>
+    )}
+  </div>
+  <div class="city-orbits" aria-label="Cobertura en Medellín y Bogotá" data-reveal="portrait">
+    <span>Medellín</span>
+    <span>Bogotá</span>
+  </div>
+</section>

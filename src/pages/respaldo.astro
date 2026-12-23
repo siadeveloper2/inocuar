@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Report from '../components/Report.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Layout title="Respaldo · Evidencia de cada intervención">
+  <PageIntro
+    lines={['El servicio termina.', 'El registro queda.']}
+    description="Su equipo puede revisar qué se intervino, las actividades realizadas y las observaciones del servicio. La documentación es parte de la entrega."
+    image="/images/verification.webp"
+    imageAlt="Imagen ilustrativa de una profesional verificando la higiene de una superficie"
+    shape="soft"
+  />
+  <section id="registro" class="report-editorial editorial-section">
+    <Report />
+    <div class="section-lead">
+      <h2 data-reveal="lines">
+        Qué queda
+        <br />
+        documentado.
+      </h2>
+      <ul class="report-deliverables">
+        {[
+          'Instalación, fecha y área intervenida',
+          'Alcance y actividades realizadas',
+          'Registro fotográfico',
+          'Observaciones y recomendaciones',
+        ].map((item) => (
+          <li data-reveal="row">
+            <Icon name="check" size={21} />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section id="documentacion" class="technical-request editorial-section">
+    <div>
+      <h2 data-reveal="lines">
+        ¿Se acerca
+        <br />
+        una auditoría?
+      </h2>
+      <p>
+        Indique la fecha y los documentos que requiere su proceso de compras o calidad.
+        Confirmaremos su disponibilidad y aplicación al servicio antes de contratar.
+      </p>
+    </div>
+    <a class="button" href="/cotizar/">
+      Consultar documentación <Icon name="diagonal" size={20} />
+    </a>
+  </section>
+  <CTA />
+</Layout>

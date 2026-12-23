@@ -1,0 +1,54 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  lines: string[];
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: string;
+  shape?: 'orbit' | 'arch' | 'soft';
+  class?: string;
+}
+const {
+  lines,
+  description,
+  image,
+  imageAlt = '',
+  imagePosition,
+  shape = 'orbit',
+  class: className,
+} = Astro.props;
+---
+
+<section class:list={['interior-opening', { 'opening-text-only': !image }, className]}>
+  <div class="interior-opening-copy">
+    <div class="opening-title-wrap">
+      <h1 data-reveal="lines">
+        {lines.map((line, index) => (
+          <>
+            {index > 0 && ' '}
+            <span>{line}</span>
+          </>
+        ))}
+      </h1>
+    </div>
+    <p class="interior-description">{description}</p>
+    {Astro.slots.has('actions') && (
+      <div class="interior-actions">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot />
+  </div>
+  {image && (
+    <Photo
+      src={image}
+      alt={imageAlt}
+      position={imagePosition}
+      shape={shape}
+      eager
+      class="interior-opening-photo"
+    />
+  )}
+</section>

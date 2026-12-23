@@ -1,0 +1,156 @@
+{
+  "services": [
+    {
+      "slug": "cocinas",
+      "name": "Cocinas industriales",
+      "shortName": "Cocinas",
+      "description": "Desengrase y desinfección de superficies y equipos de preparación.",
+      "detail": "Limpieza y desinfección de superficies, equipos y áreas de preparación. Definimos el alcance según los materiales, las condiciones de uso y los tiempos de su operación.",
+      "image": "/images/kitchen.webp",
+      "sectors": ["restaurantes", "hoteleria", "salud"],
+      "includes": [
+        "Evaluación de superficies y equipos",
+        "Remoción de grasa y suciedad adherida",
+        "Limpieza y desinfección según el área",
+        "Registro de la intervención"
+      ],
+      "question": "¿Se puede programar fuera del horario de servicio?",
+      "answer": "Sí. En el diagnóstico acordamos las ventanas de trabajo disponibles y las condiciones de entrega de cada área.",
+      "heroImage": "/images/kitchen.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "plantas",
+      "name": "Plantas de producción",
+      "shortName": "Plantas",
+      "description": "Limpieza técnica de equipos, superficies y áreas de producción.",
+      "detail": "Saneamiento de áreas de producción y superficies de trabajo con una intervención planificada junto a su equipo de calidad. Identificamos las zonas y prioridades antes de empezar.",
+      "image": "/images/production.webp",
+      "sectors": ["carnicos", "bebidas"],
+      "includes": [
+        "Reconocimiento de áreas y riesgos",
+        "Plan de trabajo por zonas",
+        "Limpieza técnica de superficies acordadas",
+        "Entrega y registro fotográfico"
+      ],
+      "question": "¿Es necesario detener toda la planta?",
+      "answer": "Depende del alcance. Evaluamos con su equipo qué áreas deben aislarse y qué horarios permiten ejecutar el trabajo de forma segura.",
+      "heroImage": "/images/production.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "cuartos-frios",
+      "name": "Cuartos fríos",
+      "shortName": "Cuartos fríos",
+      "description": "Limpieza y desinfección de cámaras de refrigeración y congelación.",
+      "detail": "Limpieza y desinfección de cámaras de refrigeración y congelación. Coordinamos las condiciones de intervención y el manejo del área con su equipo, de acuerdo con sus protocolos de cadena de frío.",
+      "image": "/images/cold.webp",
+      "sectors": ["carnicos", "bebidas", "hoteleria", "restaurantes"],
+      "includes": [
+        "Inspección del estado de la cámara",
+        "Coordinación de acceso y temperatura",
+        "Tratamiento de superficies acordadas",
+        "Documentación y recomendaciones"
+      ],
+      "question": "¿Cómo se coordina el manejo de los productos almacenados?",
+      "answer": "Antes de intervenir definimos con el responsable del área el traslado, protección o aislamiento necesario. Las condiciones se acuerdan en el diagnóstico.",
+      "heroImage": "/images/cold-service.webp",
+      "imagePosition": "85% 50%"
+    },
+    {
+      "slug": "vehiculos",
+      "name": "Vehículos de alimentos",
+      "shortName": "Vehículos",
+      "description": "Higiene de pisos, paredes y puntos de contacto en áreas de carga.",
+      "detail": "Limpieza y desinfección de áreas de carga en vehículos de transporte de alimentos, con atención a pisos, paredes, uniones y puntos de contacto.",
+      "image": "/images/transport.webp",
+      "sectors": ["transporte", "carnicos", "bebidas"],
+      "includes": [
+        "Inspección del compartimento de carga",
+        "Limpieza de superficies interiores",
+        "Desinfección según el alcance",
+        "Registro del servicio por vehículo"
+      ],
+      "question": "¿Pueden atender varios vehículos?",
+      "answer": "Puede incluir el tamaño de su flota y las ventanas disponibles en la solicitud. Con esa información definimos una programación.",
+      "heroImage": "/images/transport.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "drenajes",
+      "name": "Drenajes y trampas de grasa",
+      "shortName": "Drenajes",
+      "description": "Retiro de residuos y limpieza de drenajes y trampas de grasa.",
+      "detail": "Limpieza de drenajes y trampas de grasa para retirar residuos acumulados. Evaluamos el acceso y las condiciones de cada sistema para definir un alcance seguro.",
+      "image": "/images/drainage.webp",
+      "sectors": ["carnicos", "bebidas", "restaurantes", "hoteleria"],
+      "includes": [
+        "Revisión de accesos y acumulaciones",
+        "Retiro de residuos en puntos acordados",
+        "Limpieza de componentes accesibles",
+        "Recomendaciones de mantenimiento"
+      ],
+      "question": "¿Cada cuánto se deben limpiar las trampas de grasa?",
+      "answer": "La frecuencia depende del volumen de uso, el diseño del sistema y su plan de saneamiento. El diagnóstico permite proponer una programación ajustada a su operación.",
+      "heroImage": "/images/drainage.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "tanques",
+      "name": "Tanques de agua",
+      "shortName": "Tanques",
+      "description": "Limpieza y desinfección de tanques de almacenamiento de agua.",
+      "detail": "Limpieza y desinfección de tanques de almacenamiento de agua. Revisamos capacidad, accesos y condiciones del lugar para establecer el procedimiento de intervención.",
+      "image": "/images/tanks.webp",
+      "sectors": ["bebidas", "salud", "hoteleria", "carnicos"],
+      "includes": [
+        "Evaluación del tanque y sus accesos",
+        "Coordinación de vaciado y disponibilidad",
+        "Limpieza y desinfección de superficies",
+        "Registro de actividades realizadas"
+      ],
+      "question": "¿Qué información necesitan para cotizar?",
+      "answer": "Capacidad aproximada, material, ubicación, accesos y fotografías si las tiene. También necesitamos conocer los horarios disponibles para la intervención.",
+      "heroImage": "/images/tanks.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "extraccion",
+      "name": "Sistemas de extracción",
+      "shortName": "Extracción",
+      "description": "Desengrase de campanas, filtros y componentes accesibles.",
+      "detail": "Remoción de grasa en campanas, filtros y componentes accesibles del sistema de extracción. El diagnóstico define los puntos que pueden intervenirse y sus condiciones de acceso.",
+      "image": "/images/extraction.webp",
+      "sectors": ["restaurantes", "hoteleria", "salud"],
+      "includes": [
+        "Inspección de campanas y filtros",
+        "Identificación de accesos al sistema",
+        "Desengrase de componentes acordados",
+        "Registro y recomendaciones"
+      ],
+      "question": "¿Incluye todos los ductos del sistema?",
+      "answer": "El alcance depende del diseño y la accesibilidad. Identificamos los componentes incluidos en la propuesta antes de ejecutar el servicio.",
+      "heroImage": "/images/extraction.webp",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "slug": "control-atp",
+      "name": "Verificación con ATP",
+      "shortName": "Control ATP",
+      "description": "Medición de ATP para verificar la limpieza de superficies.",
+      "detail": "Verificación de limpieza mediante medición de ATP en puntos acordados. Los resultados ayudan a evaluar la higiene de superficies y a orientar acciones dentro de su plan de saneamiento.",
+      "image": "/images/atp.webp",
+      "sectors": ["carnicos", "bebidas", "restaurantes", "hoteleria", "salud"],
+      "includes": [
+        "Definición de puntos de muestreo",
+        "Toma de muestras de superficie",
+        "Registro de lecturas obtenidas",
+        "Revisión de resultados con su equipo"
+      ],
+      "question": "¿Una medición ATP reemplaza un análisis microbiológico?",
+      "answer": "No. La medición ATP es una herramienta de verificación de limpieza. No identifica microorganismos específicos ni sustituye los análisis microbiológicos que correspondan.",
+      "heroImage": "/images/atp.webp",
+      "imagePosition": "50% 50%"
+    }
+  ]
+}

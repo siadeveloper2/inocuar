@@ -1,0 +1,231 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import '../styles/responsive.css';
+import '../styles/direction.css';
+import '../styles/interiors.css';
+import '../styles/theme.css';
+import Icon from '../components/Icon.astro';
+import { company, services, sectors, whatsappUrl } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  home?: boolean;
+}
+const {
+  title,
+  description = 'Limpieza y desinfección especializada para empresas. Ocho líneas de servicio, atención en Medellín y Bogotá y un proceso documentado de principio a fin.',
+  image = '/images/hero.webp',
+  home = false,
+} = Astro.props;
+const pathname = Astro.url.pathname;
+const navigation = [
+  ['Nosotros', '/nosotros/'],
+  ['Servicios', '/servicios/'],
+  ['Sectores', '/sectores/'],
+  ['Respaldo', '/respaldo/'],
+  ['Contacto', '/contacto/'],
+];
+const subdivisions: Record<string, { label: string; href: string }[]> = {
+  '/nosotros/': [
+    { label: 'Quiénes somos', href: '/nosotros/#equipo' },
+    { label: 'Principios de trabajo', href: '/nosotros/#principios' },
+  ],
+  '/servicios/': services.map((service) => ({
+    label: service.name,
+    href: `/servicios/${service.slug}/`,
+  })),
+  '/sectores/': sectors.map((sector) => ({
+    label: sector.name,
+    href: `/sectores/#${sector.slug}`,
+  })),
+  '/respaldo/': [
+    { label: 'Registro del servicio', href: '/respaldo/#registro' },
+    { label: 'Documentación para auditorías', href: '/respaldo/#documentacion' },
+  ],
+  '/contacto/': [
+    { label: 'Canales de contacto', href: '/contacto/#canales' },
+    { label: 'Solicitar diagnóstico', href: '/cotizar/' },
+  ],
+};
+const canonical = new URL(pathname, Astro.site);
+const isProduction = Astro.site?.hostname !== 'inocuar.example';
+const gtmId = import.meta.env.PUBLIC_GTM_ID;
+const validGtmId = /^GTM-[A-Z0-9]+$/.test(gtmId || '') ? gtmId : '';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  legalName: company.legalName,
+  url: Astro.site?.href,
+  logo: new URL('/images/inocuar-logo.png', Astro.site).href,
+  email: company.email,
+  telephone: `+${company.phone}`,
+  areaServed: company.cities.map((name) => ({ '@type': 'City', name })),
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101613" />
+    <meta name="description" content={description} />
+    {!isProduction && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={`${title} | INOCUAR`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title} | INOCUAR</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body data-gtm={validGtmId} class:list={{ 'home-page': home }}>
+    <a class="skip-link" href="#contenido">
+      Saltar al contenido
+    </a>
+    <header class="site-header">
+      <a href="/" class="brand" aria-label="INOCUAR, inicio">
+        <img src="/images/inocuar-logo.png" width="217" height="124" alt="INOCUAR" />
+      </a>
+      <button
+        class="menu-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <Icon name="menu" />
+      </button>
+      <nav id="main-nav" aria-label="Navegación principal">
+        {navigation.map(([label, href], index) => (
+          <div class="nav-group">
+            <div class="nav-heading">
+              <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>
+                {label}
+              </a>
+              <button
+                class="submenu-toggle"
+                aria-label={`Mostrar secciones de ${label}`}
+                aria-expanded="false"
+                aria-controls={`submenu-${index}`}
+              >
+                <Icon name="chevron" size={14} />
+              </button>
+            </div>
+            <div class="nav-submenu" id={`submenu-${index}`}>
+              {subdivisions[href].map((item) => (
+                <a href={item.href}>{item.label}</a>
+              ))}
+            </div>
+          </div>
+        ))}
+        <a class="nav-mobile-quote" href="/cotizar/">
+          Solicitar diagnóstico
+        </a>
+      </nav>
+      <a class="button header-cta" href="/cotizar/">
+        Cotizar servicio <Icon name="diagonal" size={18} />
+      </a>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a class="brand" href="/" aria-label="INOCUAR, inicio">
+            <img
+              src="/images/inocuar-logo.png"
+              width="217"
+              height="124"
+              alt="INOCUAR"
+              loading="lazy"
+            />
+          </a>
+          <p>
+            Cuidamos su operación.
+            <br />
+            Protegemos lo que importa.
+          </p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          {navigation.map(([label, href]) => (
+            <a href={href}>{label}</a>
+          ))}
+        </div>
+        <div>
+          <h3>Conversemos</h3>
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-conversion="whatsapp"
+          >
+            {company.phoneDisplay}
+          </a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <p>Medellín · Bogotá · Colombia</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © {new Date().getFullYear()} INOCUAR · {company.legalName}
+        </p>
+        <div>
+          <a href="/legal/">Privacidad y datos</a>
+          <button class="cookie-settings">Preferencias de cookies</button>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="floating-contact"
+      href={whatsappUrl(
+        pathname.startsWith('/servicios/')
+          ? `Hola, me interesa el servicio de ${pathname.split('/')[2]?.replaceAll('-', ' ')}.`
+          : undefined,
+      )}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hablar con INOCUAR por WhatsApp"
+      data-conversion="whatsapp"
+    >
+      <Icon name="whatsapp" size={42} />
+      <span class="whatsapp-message" aria-hidden="true">
+        ¿Hablamos?
+      </span>
+    </a>
+    <aside class="cookie-banner" aria-label="Preferencias de cookies" hidden>
+      <div>
+        <strong>Su privacidad también importa.</strong>
+        <p>
+          Usamos almacenamiento esencial para recordar sus preferencias. La medición opcional solo
+          se activa si la acepta. <a href="/legal/#cookies">Conocer más</a>
+        </p>
+      </div>
+      <div class="cookie-actions">
+        <button class="button button-outline" data-consent="denied">
+          Solo necesarias
+        </button>
+        <button class="button" data-consent="granted">
+          Aceptar medición
+        </button>
+      </div>
+    </aside>
+    <script>
+      import '../scripts/site';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { sectors, services } from '../data/site';
+
+const images = ['production', 'beverages', 'kitchen', 'hospitality', 'transport', 'healthcare'];
+---
+
+<Layout title="Sectores · Cuidado para cada tipo de operación">
+  <PageIntro
+    lines={['Seis sectores.', 'Distintas exigencias.']}
+    description="Encuentre los servicios relacionados con su actividad. Definimos cada intervención según las áreas, los materiales y los tiempos de su instalación."
+  />
+  <nav class="sector-jump-nav" aria-label="Ir a un sector">
+    {sectors.map((sector) => (
+      <a href={`#${sector.slug}`}>{sector.name}</a>
+    ))}
+  </nav>
+  <div class="sector-stories editorial-section">
+    {sectors.map((sector, index) => (
+      <section class="sector-story" id={sector.slug} aria-labelledby={`title-${sector.slug}`}>
+        <Photo
+          src={`/images/${images[index]}.webp`}
+          alt={`Imagen ilustrativa de instalaciones del sector ${sector.name.toLowerCase()}`}
+          shape={index % 2 === 0 ? 'arch' : 'orbit'}
+        />
+        <div class="sector-story-copy">
+          <h2 id={`title-${sector.slug}`} data-reveal="lines">
+            {sector.name}
+          </h2>
+          <p>{sector.description}</p>
+          <div class="sector-related-services">
+            {services
+              .filter((service) => service.sectors.includes(sector.slug))
+              .map((service) => (
+                <a href={`/servicios/${service.slug}/`}>
+                  {service.name}
+                  <Icon name="diagonal" size={18} />
+                </a>
+              ))}
+          </div>
+          <a class="text-link" href={`/cotizar/?sector=${sector.slug}`}>
+            Consultar para mi empresa <Icon size={20} />
+          </a>
+        </div>
+      </section>
+    ))}
+  </div>
+  <CTA />
+</Layout>

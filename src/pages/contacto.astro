@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Coverage from '../components/Coverage.astro';
+import Icon from '../components/Icon.astro';
+import { company, whatsappUrl } from '../data/site';
+---
+
+<Layout title="Contacto · Conversemos sobre su instalación">
+  <PageIntro
+    lines={['Hablemos de', 'su instalación.']}
+    description="Compártanos qué necesita limpiar, dónde se encuentra y los horarios disponibles. Le ayudamos a preparar el diagnóstico."
+    image="/images/consultation.webp"
+    imageAlt="Imagen ilustrativa de una conversación de planificación en una instalación industrial"
+    shape="orbit"
+  >
+    <Fragment slot="actions">
+      <a
+        class="button"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-conversion="whatsapp"
+      >
+        Escribir por WhatsApp <Icon name="chat" size={20} />
+      </a>
+      <a class="text-link" href="/cotizar/">
+        Preparar una solicitud <Icon size={20} />
+      </a>
+    </Fragment>
+  </PageIntro>
+  <section
+    id="canales"
+    class="contact-editorial editorial-section"
+    aria-label="Canales de contacto"
+  >
+    <a
+      href={whatsappUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-conversion="whatsapp"
+      data-reveal="row"
+    >
+      <Icon name="phone" size={26} />
+      <span>
+        <span class="contact-channel-name">WhatsApp</span>
+        <strong>{company.phoneDisplay}</strong>
+      </span>
+      <Icon name="diagonal" size={28} />
+    </a>
+    <a href={`mailto:${company.email}`} data-conversion="email" data-reveal="row">
+      <Icon name="mail" size={26} />
+      <span>
+        <span class="contact-channel-name">Correo electrónico</span>
+        <strong>{company.email}</strong>
+      </span>
+      <Icon name="diagonal" size={28} />
+    </a>
+  </section>
+  <Coverage showLink={false} />
+</Layout>

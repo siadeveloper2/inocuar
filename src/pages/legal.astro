@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { company } from '../data/site';
+---
+
+<Layout title="Privacidad y tratamiento de datos personales">
+  <PageIntro
+    lines={['Sus datos,', 'con cuidado.']}
+    description="Conozca para qué se solicita su información, cómo funciona el cotizador y cuáles son los canales de contacto sobre privacidad."
+  />
+  <article class="legal-content section">
+    <p class="legal-notice">
+      Versión de revisión. El responsable debe validar esta política y completar sus datos
+      corporativos antes de la publicación del sitio.
+    </p>
+    <h2>Responsable del tratamiento</h2>
+    <p>
+      {company.legalName}, a través de su marca INOCUAR. Canal de contacto para asuntos de datos
+      personales: <a href={`mailto:${company.email}`}>{company.email}</a>. Teléfono:{' '}
+      {company.phoneDisplay}.
+    </p>
+    <h2>Datos y finalidades</h2>
+    <p>
+      El cotizador solicita información de contacto, empresa y características de la instalación
+      para preparar una solicitud de diagnóstico o cotización y permitir la respuesta comercial
+      relacionada con ella. No solicite ni incluya datos sensibles, datos de menores ni información
+      confidencial de terceros.
+    </p>
+    <h2>Cómo funciona el cotizador</h2>
+    <p>
+      Los datos permanecen en la memoria de su navegador mientras completa el formulario. Al elegir
+      WhatsApp o correo, se prepara un mensaje para ese servicio externo. Usted revisa el contenido
+      y completa el envío. Esta versión del sitio no almacena las cotizaciones en una base de datos
+      propia.
+    </p>
+    <h2>Autorización</h2>
+    <p>
+      Antes de preparar una solicitud se requiere su autorización expresa para el tratamiento de los
+      datos con el fin de responderla. La casilla no se selecciona de forma automática. Esta
+      autorización no incluye el envío de campañas publicitarias.
+    </p>
+    <h2>Sus derechos</h2>
+    <p>
+      Puede solicitar conocer, actualizar, rectificar o suprimir sus datos, pedir prueba de la
+      autorización, conocer el uso de la información y solicitar la revocatoria cuando corresponda.
+      Envíe su solicitud al correo del responsable e indique el derecho que desea ejercer. No envíe
+      copias de documentos de identidad por este formulario.
+    </p>
+    <h2>Servicios de terceros</h2>
+    <p>
+      WhatsApp y su proveedor de correo procesan la información de acuerdo con sus propias políticas
+      cuando usted abre o utiliza esos canales. Si acepta medición y el sitio tiene un proveedor
+      configurado, se podrán medir eventos de navegación y uso de los botones, sin enviar el
+      contenido del formulario a la analítica.
+    </p>
+    <h2 id="cookies">Cookies y preferencias</h2>
+    <p>
+      El sitio recuerda su decisión de medición mediante almacenamiento local. La medición opcional
+      solo se carga después de aceptar. Puede rechazarla y utilizar el cotizador igualmente. Use
+      “Preferencias de cookies” en el pie de página para cambiar su decisión.
+    </p>
+    <h2>Seguridad y conservación</h2>
+    <p>
+      El acceso a la información recibida debe limitarse al personal autorizado. El responsable
+      definirá los plazos de conservación necesarios para la atención de solicitudes y el
+      cumplimiento de sus obligaciones, así como las medidas y procedimientos aplicables.
+    </p>
+    <h2>Contenido e imágenes</h2>
+    <p>
+      Las imágenes son ilustrativas o de referencia y no acreditan instalaciones propias, personal
+      real, clientes, certificaciones ni resultados. El alcance, precio y condiciones de cada
+      servicio se acuerdan por escrito antes de contratar.
+    </p>
+    <p>
+      Marco de referencia: Ley 1581 de 2012 y sus disposiciones reglamentarias. Esta versión
+      requiere revisión del responsable para definir domicilio, NIT, vigencia y procedimientos de
+      atención de consultas y reclamos.
+    </p>
+  </article>
+</Layout>
