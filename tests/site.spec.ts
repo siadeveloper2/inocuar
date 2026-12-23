@@ -104,7 +104,7 @@ test('quote validates, preserves values, and prepares both contact channels', as
   expect(whatsapp).toContain('https://wa.me/573001516187?text=');
   expect(decodeURIComponent(whatsapp || '')).toContain('Empresa de prueba');
   expect(await page.locator('#send-email').getAttribute('href')).toContain(
-    'mailto:emmanuellop3z93@gmail.com',
+    'mailto:inocuar@inocuar.com',
   );
   await page.getByRole('button', { name: 'Editar datos' }).click();
   await expect(page.locator('[name="name"]')).toHaveValue('Ana Calidad');

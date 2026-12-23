@@ -6,7 +6,7 @@ export const company = {
   legalName: 'H&Y MUNDO SERVICIOS S.A.S.',
   phone: '573001516187',
   phoneDisplay: '+57 300 151 6187',
-  email: 'emmanuellop3z93@gmail.com',
+  email: 'inocuar@inocuar.com',
   cities: ['Medellín', 'Bogotá'],
 };
 
