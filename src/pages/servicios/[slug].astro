@@ -31,11 +31,7 @@ const related = services
   .slice(0, 3);
 ---
 
-<Layout
-  title={`${service.name} en Medellín y Bogotá`}
-  description={service.detail}
-  image={service.heroImage}
->
+<Layout title={`${service.name} en Medellín y Bogotá`} description={service.detail}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <PageIntro
     lines={[service.name]}

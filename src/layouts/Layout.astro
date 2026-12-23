@@ -12,13 +12,11 @@ import { company, services, sectors, whatsappUrl } from '../data/site';
 interface Props {
   title: string;
   description?: string;
-  image?: string;
   home?: boolean;
 }
 const {
   title,
   description = 'Limpieza y desinfección especializada para empresas. Ocho líneas de servicio, atención en Medellín y Bogotá y un proceso documentado de principio a fin.',
-  image = '/images/hero.webp',
   home = false,
 } = Astro.props;
 const pathname = Astro.url.pathname;
@@ -52,6 +50,8 @@ const subdivisions: Record<string, { label: string; href: string }[]> = {
   ],
 };
 const canonical = new URL(pathname, Astro.site);
+const socialImage = new URL('/images/inocuar-social.jpg', Astro.site);
+const socialImageAlt = 'INOCUAR · Limpieza y desinfección especializada';
 const isProduction = Astro.site?.hostname !== 'inocuar.example';
 const gtmId = import.meta.env.PUBLIC_GTM_ID;
 const validGtmId = /^GTM-[A-Z0-9]+$/.test(gtmId || '') ? gtmId : '';
@@ -78,13 +78,23 @@ const structuredData = {
     {!isProduction && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="INOCUAR" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={`${title} | INOCUAR`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:secure_url" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | INOCUAR`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <title>{title} | INOCUAR</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>

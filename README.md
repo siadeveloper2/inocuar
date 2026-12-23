@@ -53,8 +53,8 @@ la aparición de cada logo. Mantenga los slugs de servicios estables al editar.
 
 1. Validar textos contra el Catálogo y Brand Book; confirmar misión, visión y soportes.
 2. Aprobar la política de datos y completar NIT, domicilio y procedimientos.
-3. Configurar `SITE_URL` con el dominio definitivo y reconstruir. Con `.example`, el
-   sitio permanece en `noindex` y `robots.txt` bloquea indexación.
+3. El dominio predeterminado es `https://inocuar-blond.vercel.app/`. Para cambiarlo,
+   configurar `SITE_URL` y reconstruir.
 4. Contratar/configurar hosting estático, dominio y HTTPS; verificar redirecciones.
 5. Configurar `PUBLIC_GTM_ID` si procede. Dentro de GTM, configurar GA4 y eventos,
    verificar que no se recopilen datos de formularios y revisar consentimiento.
@@ -86,3 +86,10 @@ automatizadas no sustituyen una auditoría manual ni una validación legal.
 Las dependencias `css-select` y `css-what` de SVGO se actualizan mediante overrides
 para evitar los avisos de seguridad de las versiones transitivas originales. La
 compilación y las pruebas deben repetirse al actualizar Astro.
+
+La vista previa para compartir usa `public/images/inocuar-social.jpg` (1200 × 630),
+con el logo de la marca. Los metadatos Open Graph se generan en el HTML de todas
+las páginas, sin depender de JavaScript. Usan por defecto el dominio público
+`https://inocuar-blond.vercel.app/`; `SITE_URL` permite sustituirlo. WhatsApp no
+puede leer localhost. Para regenerar la tarjeta:
+`node scripts/generate-social-card.mjs`.
